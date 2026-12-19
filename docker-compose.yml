@@ -1,0 +1,26 @@
+name: scraping-keywords
+
+services:
+  app:
+    build: .
+    container_name: scraping-keywords-app
+    working_dir: /app
+    user: root
+    environment:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      npm_config_cache: /tmp/npm-cache
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    env_file:
+      - path: .env
+        required: false
+    # Ejecución puntual:
+    #   docker compose run --rm app node scripts/index.js
+    command: ["node", "scripts/index.js"]
+    ipc: host
+    tty: true
+
+volumes:
+  node_modules:
