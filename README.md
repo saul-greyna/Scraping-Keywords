@@ -250,6 +250,17 @@ proyecto es pequeña y estable entre 0.18 y 0.20 (`utils.aoa_to_sheet`,
 
 ---
 
+## Desarrollo con Docker
+
+La imagen oficial de Playwright ya incluye Chromium y sus dependencias del sistema.
+
+```bash
+# La primera vez instala las dependencias npm y ejecuta el análisis
+docker compose run --rm app node scripts/index.js
+```
+
+Los archivos generados quedan en el bind mount del repositorio (`markdown/`, etc.).
+
 ## Contribución
 
 Las contribuciones son bienvenidas. Para cambios grandes, por favor abre un issue primero.
